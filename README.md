@@ -3,7 +3,7 @@
 #### Information
 
 Eine einfacher Rechner, der die Grundrechenarten Addition, Subtraktion, Multiplikation und Division unterstützt.
-Geschrieben in Python 3.11 mit PyQt6.
+Geschrieben in Python 3.11 mit PySide6.
 
 #### Installation
 
@@ -17,4 +17,8 @@ pip install PySide6
 
 #### Nutzung
 
-Zum Starten des Rechners, entweder die Datei "main.py" in der Konsole ausführen, oder bequem über die start.bat starten.
+Zum Starten des Rechners, entweder die Datei "main.py" über Python in der Konsole ausführen, oder bequem über die start.bat starten.
+
+#### Eigenes
+
+Der Code ist aktuell, meiner Meinung nach, nicht optimal und leserlich. Ich habe hier ersteinmal ein wenig Experimentiert. Ich werde ihn in Zukunft noch verbessern und optimieren.

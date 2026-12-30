@@ -16,7 +16,7 @@ class MainWindowModel(QObject):
         self._numInput: str = ""
         self._operation: str = ""
         self._message: str = ""
-        self._result: bool = False
+        self._resetValueToZero: bool = False
 
     @property
     def value(self):
@@ -47,13 +47,13 @@ class MainWindowModel(QObject):
                         self.error_occurred.emit(self._message)
         self._numInput = ""
         self.result_changed.emit(f"{self._value} {self._operation}")
-        follow_up = False  # Reset follow_up after the operation is performed
+        self._resetValueToZero = False  # Set the result flag to True after an operation
 
     def func_clear(self):
         self._value = 0
         self._numInput = ""
         self._operation = ""
-        self._result = False
+        self._resetValueToZero = False
         self.button_pressed.emit("")
 
     def func_remove_last(self):
@@ -67,7 +67,7 @@ class MainWindowModel(QObject):
                 self.button_pressed.emit(str(self._numInput))
 
     def func_number(self, number):
-        if self._result:
+        if self._resetValueToZero:
             self.func_clear()  # Clear the previous result if a new number is pressed
         self._numInput = str(self._numInput) + str(number)
         if self._operation:
@@ -135,7 +135,7 @@ class MainWindowModel(QObject):
         )
         self._operation = ""
         self._numInput = ""
-        self._result = True  # Set the result flag to True after calculation
+        self._resetValueToZero = True  # Set the result flag to True after calculation
 
     @value.setter
     def value(self, new_value):
