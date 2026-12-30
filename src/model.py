@@ -1,53 +1,86 @@
-from this import s
+from multiprocessing import set_executable
 
 from PySide6.QtCore import QObject, Signal
 
 
 class MainWindowModel(QObject):
     button_pressed = Signal(str)
-    value_changed = Signal(float)
+    value_changed = Signal(str)
+    error_occurred = Signal(str)
+    result_changed = Signal(str)
 
     def __init__(self):
         super().__init__()
-        self._value = 0
-        self._numInput = 0
-        self._operation = ""
-        self._message = ""
+
+        self._value: float = 0.0
+        self._numInput: str = ""
+        self._operation: str = ""
+        self._message: str = ""
+        self._result: bool = False
 
     @property
     def value(self):
         return self._value
 
-    def button_add(self):
-        self._operation = "add"
-        self.button_pressed.emit("add")
+    def func_operation(self, operation):
+        follow_up = True  # Flag to indicate if it's a follow-up operation
+        self._operation = operation
+        if self._value == 0:
+            self._value = float(self._numInput)
+            follow_up = False  # Not a follow-up operation since it's the first input
+        if self._numInput == "":
+            self._message = "No number input"
+            self.error_occurred.emit(self._message)
+        elif self._operation and follow_up:
+            match self._operation:
+                case "+":
+                    self._value += float(self._numInput)
+                case "-":
+                    self._value -= float(self._numInput)
+                case "*":
+                    self._value *= float(self._numInput)
+                case "/":
+                    if self._value != 0:
+                        self._value /= float(self._numInput)
+                    else:
+                        self._message = "Division by zero"
+                        self.error_occurred.emit(self._message)
+        self._numInput = ""
+        self.result_changed.emit(f"{self._value} {self._operation}")
+        follow_up = False  # Reset follow_up after the operation is performed
 
-    def button_subtract(self):
-        self._operation = "subtract"
-        self.button_pressed.emit("subtract")
-
-    def button_multiply(self):
-        self._operation = "multiply"
-        self.button_pressed.emit("multiply")
-
-    def button_divide(self):
-        self._operation = "divide"
-        self.button_pressed.emit("divide")
-
-    def button_clear(self):
+    def func_clear(self):
         self._value = 0
-        self._numInput = 0
+        self._numInput = ""
         self._operation = ""
+        self._result = False
         self.button_pressed.emit("")
 
-    def button_number(self, number):
-        self._numInput = str(number)
-        self.button_pressed.emit(str(number))
+    def func_remove_last(self):
+        if self._numInput != "":
+            self._numInput = self._numInput[:-1]
+            if self._operation != "":
+                self.button_pressed.emit(
+                    f"{self._value} {self._operation} {self._numInput}"
+                )
+            else:
+                self.button_pressed.emit(str(self._numInput))
 
-    def button_decimal(self):
+    def func_number(self, number):
+        if self._result:
+            self.func_clear()  # Clear the previous result if a new number is pressed
+        self._numInput = str(self._numInput) + str(number)
+        if self._operation:
+            self.button_pressed.emit(
+                f"{self._value} {self._operation} {self._numInput}"
+            )
+        else:
+            self.button_pressed.emit(str(self._numInput))
+
+    def func_decimal(self):
         pass  # Implement the logic for decimal input if needed
 
-    def button_sign(self):
+    def func_sign(self):
         """
         if self._numInput.startswith("-"):
             self._numInput = self._numInput[1:]  # Remove the negative sign
@@ -60,25 +93,49 @@ class MainWindowModel(QObject):
         self._numInput = str(number)
         self.button_pressed.emit(str(number))
 
-    def button_equals(self):
-        match self._operation:
-            case "add":
-                self._value += float(self._numInput)
-                self.value_changed.emit(self._value)
-            case "subtract":
-                self._value -= float(self._numInput)
-                self.value_changed.emit(self._value)
-            case "multiply":
-                self._value *= float(self._numInput)
-                self.value_changed.emit(self._value)
-            case "divide":
-                if float(self._numInput) != 0:
-                    self._value /= float(self._numInput)
-                    self.value_changed.emit(self._value)
-                else:
-                    self._message = "Division by zero"
-            case _:
-                self._message = "Unknown operation"
+    # Ergebnis der Berechnung anzeigen
+    def func_equals(self):
+        temp_value = self.value
+
+        if self._numInput != "" and self._operation != "":
+            match self._operation:
+                case "+":
+                    if self._value != 0:
+                        self._value += float(self._numInput)
+                    else:
+                        self._value = float(self._numInput)
+                case "-":
+                    if self._value != 0:
+                        self._value -= float(self._numInput)
+                    else:
+                        self._value = float(self._numInput)
+                case "*":
+                    if self._value != 0:
+                        self._value *= float(self._numInput)
+                    else:
+                        self._value = float(self._numInput)
+                case "/":
+                    if self._value != 0:
+                        self._value /= float(self._numInput)
+                    else:
+                        self._message = "Division by zero"
+                        self.error_occurred.emit(self._message)
+                        self._operation = ""
+                        self._numInput = ""
+                        return
+                case _:
+                    self._message = "Unknown operation"
+                    self.error_occurred.emit(self._message)
+                    self._operation = ""
+                    self._numInput = ""
+                    return
+
+        self.result_changed.emit(
+            f"{temp_value} {self._operation} {self._numInput}\n{self._value}"
+        )
+        self._operation = ""
+        self._numInput = ""
+        self._result = True  # Set the result flag to True after calculation
 
     @value.setter
     def value(self, new_value):

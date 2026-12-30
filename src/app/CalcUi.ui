@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <ui version="4.0">
  <class>Form</class>
  <widget class="QWidget" name="Form">
@@ -20,7 +20,8 @@
       <bool>true</bool>
      </property>
      <property name="html">
-      <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+      <string
+                        >&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;meta charset=&quot;utf-8&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 hr { height: 1px; border-width: 0; }
@@ -35,14 +36,14 @@ li.checked::marker { content: &quot;\2612&quot;; }
     <widget class="QWidget" name="widget" native="true">
      <layout class="QGridLayout" name="gridLayout">
       <item row="7" column="3">
-       <widget class="QPushButton" name="ButtonPlus">
+       <widget class="QPushButton" name="ButtonAdd">
         <property name="text">
          <string>+</string>
         </property>
        </widget>
       </item>
       <item row="5" column="0">
-       <widget class="QPushButton" name="Button_4">
+       <widget class="QPushButton" name="Button4">
         <property name="text">
          <string>4</string>
         </property>
@@ -56,7 +57,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
        </widget>
       </item>
       <item row="9" column="0">
-       <widget class="QPushButton" name="ButtonNegativ">
+       <widget class="QPushButton" name="ButtonSign">
         <property name="text">
          <string>+/-</string>
         </property>
@@ -70,7 +71,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
        </widget>
       </item>
       <item row="9" column="2">
-       <widget class="QPushButton" name="ButtonKomma">
+       <widget class="QPushButton" name="ButtonDecimal">
         <property name="text">
          <string>,</string>
         </property>
@@ -91,7 +92,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
        </widget>
       </item>
       <item row="5" column="3">
-       <widget class="QPushButton" name="ButtonMinus">
+       <widget class="QPushButton" name="ButtonSubtract">
         <property name="text">
          <string>-</string>
         </property>
@@ -105,21 +106,21 @@ li.checked::marker { content: &quot;\2612&quot;; }
        </widget>
       </item>
       <item row="4" column="3">
-       <widget class="QPushButton" name="ButtonMal">
+       <widget class="QPushButton" name="ButtonMultiply">
         <property name="text">
          <string>*</string>
         </property>
        </widget>
       </item>
       <item row="3" column="0">
-       <widget class="QPushButton" name="ButtonDelAll">
+       <widget class="QPushButton" name="ButtonClear">
         <property name="text">
          <string>AC</string>
         </property>
        </widget>
       </item>
       <item row="9" column="3">
-       <widget class="QPushButton" name="ButtonEingabe">
+       <widget class="QPushButton" name="ButtonEquals">
         <property name="text">
          <string>=</string>
         </property>
@@ -140,7 +141,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
        </widget>
       </item>
       <item row="9" column="1">
-       <widget class="QPushButton" name="ButtonNull">
+       <widget class="QPushButton" name="Button0">
         <property name="text">
          <string>0</string>
         </property>
@@ -154,7 +155,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
        </widget>
       </item>
       <item row="3" column="1">
-       <widget class="QPushButton" name="ButtonDel">
+       <widget class="QPushButton" name="ButtonRemove">
         <property name="text">
          <string>C</string>
         </property>
@@ -168,7 +169,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
        </widget>
       </item>
       <item row="3" column="3">
-       <widget class="QPushButton" name="ButtonGeteilt">
+       <widget class="QPushButton" name="ButtonDivide">
         <property name="text">
          <string>/</string>
         </property>
@@ -179,6 +180,6 @@ li.checked::marker { content: &quot;\2612&quot;; }
    </item>
   </layout>
  </widget>
- <resources/>
- <connections/>
+ <resources />
+ <connections />
 </ui>

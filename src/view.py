@@ -9,8 +9,8 @@ class MainWindowView(QWidget):
         super().__init__()
 
         loader = QUiLoader()
-        path = os.path.join(os.path.dirname(__file__), "src", "app", "CalcUi.ui")
-        self.ui = loader.load(path, self)  # Load the UI file and set the parent to self
+        path = os.path.join(os.path.dirname(__file__), "app", "CalcUi.ui")
+        self.ui = loader.load(path)  # Load the UI file and set the parent to self
 
         print(f"UI file loaded from: {path}")
 
@@ -21,16 +21,13 @@ class MainWindowView(QWidget):
         self.ui.show()
 
     def display_update(self, value):
-        self.ui.textFeld.setText(f"First Val: {self._value}\nSecond Val: {self._numInput}\nOperation: {self._operation}"))
+        self.ui.textFeld.setText(value)
 
     def display_clear(self):
-        # Implement the logic to clear the display
-        pass
+        self.ui.textFeld.setText("")
 
-    def display_result(self):
-        # Implement the logic to display the result of the calculation
-        pass
+    def display_result(self, result):
+        self.ui.textFeld.setText(result)
 
     def display_error(self, message):
-        # Implement the logic to display an error message
-        pass
+        self.ui.textFeld.setText(f"\nError: {message}")
